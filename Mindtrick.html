@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mindtrick — поймай свой мозг на обмане</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Montserrat+Alternates:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#F3F5F8; --ink:#0F1F3D; --muted:#6B7280;
+  --accent:#0F1F3D; --accent-ink:#FFFFFF; --line:#DDE1E8; --soft:#E3E8F0;
+  --good:#2B7A4B; --bad:#B42318;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1630; --surface:#13213F; --ink:#F5F7FA; --muted:#A3ACBC;
+    --accent:#F5F7FA; --accent-ink:#0B1630; --line:#26375C; --soft:#24345A;
+    --good:#6BD49A; --bad:#FF8A80; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1630; --surface:#13213F; --ink:#F5F7FA; --muted:#A3ACBC;
+  --accent:#F5F7FA; --accent-ink:#0B1630; --line:#26375C; --soft:#24345A;
+  --good:#6BD49A; --bad:#FF8A80; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:"Montserrat Alternates","Trebuchet MS",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,4vw,2.25rem);font-weight:700;margin-bottom:.6rem}
+h3{font-size:1.12rem;font-weight:700;margin-bottom:.4rem}
+p{margin:.5rem 0 1rem;max-width:66ch}
+a{color:var(--ink)}
+svg{max-width:100%}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:10px;padding-bottom:10px;align-items:center}
+nav .brand{font-family:"Montserrat Alternates",system-ui,sans-serif;font-weight:700;margin-right:10px;white-space:nowrap}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;font-weight:500;font-size:.95rem}
+nav a:hover{background:var(--surface)}
+nav a.help{background:var(--accent);color:var(--accent-ink)}
+
+.hero{padding:48px 0 44px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}}
+.lead{font-size:1.2rem;color:var(--muted)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stage svg{display:block;width:100%;height:auto;border-radius:10px}
+.caption{font-size:.95rem;color:var(--muted);margin:.6rem 0 0}
+
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--muted);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--surface)}
+section.alt .demo{background:var(--bg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:20px}
+.grid2 .demo{margin-top:0}
+.demo.wide{grid-column:1/-1}
+.paper{background:#FFFFFF;border-radius:12px;padding:10px;color:#0F1F3D}
+.paper svg{display:block;width:100%;height:auto}
+.result{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft);display:none}
+.result.show{display:block}
+.mark{background:var(--soft);padding:0 .3em;border-radius:4px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ink)}
+input[type=number]{font:inherit;width:90px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+
+.flash{height:130px;display:flex;align-items:center;justify-content:center;font-family:"Montserrat Alternates",system-ui,sans-serif;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:700;background:var(--soft);border-radius:12px;margin:12px 0}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.checks label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.checks label.lure{border-color:var(--bad)}
+.checks label.hit{border-color:var(--good)}
+
+/* Мандела */
+.mq{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);margin-top:12px}
+.mq .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.mq .opts button{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);font-weight:500}
+.mq .opts button.right{border-color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}
+.mq .opts button.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
+.mq .why{display:none;margin:10px 0 0;font-size:.97rem;color:var(--muted)}
+.mq.done .why{display:block}
+.mq .why .score{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);margin-top:16px;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:10px 16px;font-weight:600;display:inline-block}
+
+/* Свидетель */
+.qblock{margin:14px 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.qblock p{margin:0 0 8px;font-weight:600}
+.qblock label{display:inline-flex;gap:6px;align-items:center;margin:4px 14px 4px 0;cursor:pointer}
+.qblock.ok{border-color:var(--good)}.qblock.no{border-color:var(--bad)}
+.qblock .fb{display:none;font-size:.95rem;color:var(--muted);margin-top:6px}
+.qblock.ok .fb,.qblock.no .fb{display:block}
+
+/* Слепота к изменениям */
+.cb{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:#F3F5F8;border-radius:12px;padding:10px;min-height:200px}
+.cb button{background:#FFFFFF;padding:4px;border-radius:8px;border:1px solid #DDE1E8}
+.cb.blank button{visibility:hidden}
+.cb button.found{outline:3px solid #2B7A4B}
+
+/* Струп */
+.stroop-word{height:120px;display:flex;align-items:center;justify-content:center;font-family:"Montserrat Alternates",system-ui,sans-serif;font-size:clamp(2rem,7vw,3rem);font-weight:800;background:#FFFFFF;border-radius:12px;margin:12px 0}
+.colors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.colors button{color:#fff;padding:12px 6px}
+.c-red{background:#D9283A}.c-blue{background:#1C5FD6}.c-green{background:#1E8A3A}.c-yellow{background:#E0A800;color:#0F1F3D!important}
+.bar{height:24px;border-radius:6px;background:var(--ink);margin:4px 0 10px;min-width:4px;transition:width .5s}
+.bar.b2{background:var(--muted)}
+.sentence{font-size:1.25rem;line-height:1.7;background:var(--bg);border-radius:10px;padding:12px 14px}
+.sentence .hl{background:var(--ink);color:var(--bg);border-radius:3px;padding:0 1px}
+
+/* Послеобраз */
+.after{background:#FFFFFF;border-radius:12px;height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.after .count{position:absolute;top:8px;right:12px;color:#6B7280;font-weight:600}
+
+/* Помощь */
+.steps{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+@media (max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+.steps li{counter-increment:s;border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.steps li::before{content:counter(s);display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:"Montserrat Alternates",system-ui,sans-serif;font-weight:700;margin-bottom:8px}
+.steps b{display:block;font-family:"Montserrat Alternates",system-ui,sans-serif;margin-bottom:4px}
+.steps span{font-size:.95rem;color:var(--muted)}
+details{border:1.5px solid var(--line);border-radius:14px;padding:4px 18px;margin:10px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:1.05rem}
+details ul{margin:0 0 14px;padding-left:1.2em}
+details li{margin:6px 0}
+.doctor{border-left:5px solid var(--ink);padding:14px 18px;background:var(--bg);border-radius:0 12px 12px 0;margin-top:24px}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:16px 0 8px}
+.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:14px 14px 18px}
+.card:hover{border-color:var(--ink)}
+.card .thumb{background:#FFFFFF;border-radius:12px;height:120px;display:flex;align-items:center;justify-content:center;padding:8px;margin-bottom:8px}
+.card .thumb svg{height:100%;width:auto}
+.card b{font-family:"Montserrat Alternates",system-ui,sans-serif;font-size:1.25rem;line-height:1.25}
+.card span{font-size:.97rem;color:var(--muted);line-height:1.45}
+.card .count{font-weight:600;color:var(--ink);font-size:.9rem}
+.card.dark{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.card.dark span,.card.dark .count{color:var(--accent-ink)}
+.card.dark span{opacity:.8}
+.card.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;padding:18px 20px}
+.card.wide .ico{font-size:2rem}
+.home-h{margin-top:28px}
+.facts{margin:48px 0 56px}
+.facts > p{color:var(--muted);margin-top:0}
+.fact-group{margin-top:28px}
+.fact-group h3{font-size:1.3rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.fact-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.fact-list li{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;line-height:1.5;font-size:.98rem}
+.fact-list li b{display:block;font-family:"Montserrat Alternates",system-ui,sans-serif;font-size:1rem;margin-bottom:4px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding-top:24px;padding-bottom:56px}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);align-self:start;max-height:calc(100vh - 90px);overflow:auto}
+.side .back{display:inline-block;margin-bottom:14px;text-decoration:none;font-weight:600;color:var(--muted)}
+.side .back:hover{color:var(--ink)}
+.side h3{font-size:1.15rem;margin:0 0 8px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.3}
+.side li a:hover{background:var(--surface)}
+.side li a.active{background:var(--accent);color:var(--accent-ink)}
+.side .other{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.side .other p{margin:0 0 6px;color:var(--muted);font-size:.9rem;font-weight:600}
+.side .other a{color:var(--muted);font-weight:500}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:14px}
+  .side{position:static;max-height:none;overflow:visible}
+  .side ul.games{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+  .side ul.games a{white-space:nowrap;border:1.5px solid var(--line)}
+  .side ul.games a.active{border-color:var(--accent)}
+  .side .other{display:none}
+}
+.content{min-width:0}
+.content .tag{color:var(--muted);font-weight:600;margin:0 0 4px}
+.content .demo:first-of-type{margin-top:16px}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.next a{text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px;border:1.5px solid var(--line);color:var(--ink)}
+.next a.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.solo{padding:28px 0 56px}
+.solo .back{display:inline-block;margin-bottom:18px;text-decoration:none;font-weight:600;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav aria-label="Навигация">
+  <div class="wrap">
+    <a href="#" class="brand" style="padding:0;text-decoration:none">🧠 Mindtrick</a>
+    <span style="flex:1"></span>
+    <a href="#help" class="help">Как себе помочь</a>
+  </div>
+</nav>
+
+<main id="home"><div class="wrap"><header class="hero" style="padding-bottom:12px">
+  <div class="hero-grid">
+    <div>
+      <h1>Почему мозг нас обманывает</h1>
+      <p class="lead">Мозг получает огромный поток сигналов от глаз и ушей и не успевает разобрать всё подробно. Поэтому он <span class="mark">достраивает картинку</span>: сравнивает новое с прошлым опытом и угадывает, что, скорее всего, происходит. Обычно догадки верные и экономят нам время и силы.</p>
+      <p class="lead">Иногда эти «короткие пути» дают сбой. Тогда мы видим то, чего нет, уверенно вспоминаем то, чего не было, и не замечаем очевидного. Это не глупость и не болезнь, а особенность устройства мозга. Знать о ней полезно: так проще не ошибиться в важный момент.</p>
+      <div class="row"><button id="heroBtn" aria-pressed="false">Убрать фон</button></div>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 400 260" role="img" aria-label="Два серых квадрата на тёмном и светлом фоне">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0F1F3D"/><stop offset="1" stop-color="#F3F5F8"/></linearGradient></defs>
+        <rect id="heroBg" width="400" height="260" fill="url(#g)"/>
+        <rect id="heroBridge" x="85" y="118" width="230" height="24" fill="#808080" opacity="0"/>
+        <rect x="50" y="85" width="90" height="90" fill="#808080"/>
+        <rect x="260" y="85" width="90" height="90" fill="#808080"/>
+      </svg>
+      <p class="caption" id="heroCap">Эти два квадрата одного цвета, но левый кажется светлее правого.</p>
+    </div>
+  </div>
+</header><h2 class="home-h">Раздел игр</h2><div class="card-grid"><a class="card" href="#vision"><div class="thumb"><svg viewBox="0 0 120 70" aria-hidden="true"><g stroke="#0F1F3D" stroke-width="3" stroke-linecap="round" fill="none"><line x1="35" y1="22" x2="85" y2="22"/><polyline points="25,14 35,22 25,30"/><polyline points="95,14 85,22 95,30"/><line x1="35" y1="50" x2="85" y2="50"/><polyline points="45,42 35,50 45,58"/><polyline points="75,42 85,50 75,58"/></g></svg></div><b>Зрение</b><span>Оптические иллюзии: размеры, линии и цвета, которые обманывают.</span><span class="count">5 игр</span></a><a class="card" href="#memory"><div class="thumb"><svg viewBox="0 0 120 70" aria-hidden="true"><rect y="52" width="120" height="18" fill="#9AA6BA"/><rect x="14" y="30" width="5" height="24" fill="#7A5230"/><circle cx="16" cy="26" r="11" fill="#3E8E4F"/><rect x="50" y="40" width="44" height="13" rx="3" fill="#D9283A"/><path d="M58 40 L64 31 L82 31 L88 40Z" fill="#D9283A"/><circle cx="60" cy="54" r="4.5" fill="#1F2937"/><circle cx="85" cy="54" r="4.5" fill="#1F2937"/><text x="104" y="30" font-size="22" font-weight="700" font-family="Montserrat Alternates,sans-serif" fill="#0F1F3D">?</text></svg></div><b>Память</b><span>Ложные воспоминания, которые кажутся настоящими.</span><span class="count">2 игры</span></a><a class="card" href="#mandela-effect"><div class="thumb"><svg viewBox="0 0 120 70" aria-hidden="true"><text x="60" y="42.0" text-anchor="middle" font-family="Montserrat Alternates,sans-serif" font-size="20" font-weight="700" fill="#0F1F3D">Kit-Kat?</text></svg></div><b>Эффект Манделы</b><span>Когда тысячи людей помнят одно и то же неправильно.</span><span class="count">2 игры</span></a><a class="card" href="#attention"><div class="thumb"><svg viewBox="0 0 120 70" aria-hidden="true"><text x="60" y="42.7" text-anchor="middle" font-family="Montserrat Alternates,sans-serif" font-size="22" font-weight="800" fill="#D9283A">СИНИЙ</text></svg></div><b>Внимание</b><span>Что мы пропускаем, даже когда смотрим прямо.</span><span class="count">5 игр</span></a><a class="card dark" href="#help"><div class="thumb"><svg viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="#0F1F3D" stroke-width="4"><circle cx="60" cy="35" r="24"/><circle cx="60" cy="35" r="11"/></g><g stroke="#B42318" stroke-width="6"><line x1="60" y1="11" x2="60" y2="24"/><line x1="60" y1="46" x2="60" y2="59"/><line x1="36" y1="35" x2="49" y2="35"/><line x1="71" y1="35" x2="84" y2="35"/></g></svg></div><b>Как себе помочь</b><span>Привычка из 4 шагов, советы для разных ситуаций и когда нужен врач.</span><span class="count">3 раздела</span></a></div>
+<section class="facts" style="border:0;padding:0">
+<h2>Интересные факты</h2>
+<p>Короткие факты, которыми можно удивить друзей и одноклассников.</p>
+
+<div class="fact-group"><h3>🌀 Эффект Манделы</h3><ul class="fact-list">
+<li><b>Откуда название</b>Термин придумала исследовательница Фиона Брум около 2010 года. На конференции она узнала, что многие, как и она, «помнят» смерть Нельсона Манделы в тюрьме.</li>
+<li><b>Ошибаются одинаково</b>В исследовании Чикагского университета (2022) людям показывали логотипы и персонажей. Оказалось, что разные люди ошибаются в одних и тех же деталях.</li>
+<li><b>Не параллельные миры</b>В сети эффект Манделы иногда объясняют путешествиями между вселенными. Учёные объясняют его гораздо проще: так устроена обычная человеческая память.</li>
+</ul></div>
+
+<div class="fact-group"><h3>🔁 Дежавю</h3><ul class="fact-list">
+<li><b>Это бывает почти у всех</b>По разным опросам, дежавю хотя бы раз испытывали около двух третей людей.</li>
+<li><b>Чаще у молодых</b>Больше всего дежавю бывает у подростков и молодых людей примерно до 25 лет. С возрастом оно случается реже.</li>
+<li><b>Похоже, но не то же</b>Одна из теорий: новое место похоже на то, где ты уже был, например расположением комнат. Мозг чувствует знакомость, но не может вспомнить, откуда она.</li>
+</ul></div>
+
+<div class="fact-group"><h3>👁 Искажённое восприятие</h3><ul class="fact-list">
+<li><b>Слепое пятно</b>В каждом глазу есть место, где нет светочувствительных клеток. Мы не видим «дыру», потому что мозг закрашивает её тем, что вокруг.</li>
+<li><b>Спор о платье</b>В 2015 году весь интернет спорил о фотографии платья: одни видели его бело-золотым, другие сине-чёрным. Мозг по-разному «угадывал» освещение.</li>
+<li><b>Лица повсюду</b>Мы видим лица в розетках, облаках и фарах машин. Это называется парейдолия: мозг очень хорошо натренирован искать лица.</li>
+</ul></div>
+</section>
+</div></main>
+<div id="app" hidden><div class="wrap layout"><aside class="side" id="side" aria-label="Игры раздела"></aside><div class="content"><article data-view="muller" data-cat="vision" data-title="Подгони линию" hidden><p class="tag">Зрение</p><h2>Подгони линию</h2><p>Глаза похожи на камеру, но «фотографию» обрабатывает мозг. Он учитывает окружение, освещение и перспективу, и из-за этого размеры, цвета и линии меняются прямо на глазах.</p><div class="demo">
+        
+        <p>Двигай ползунок, пока нижняя линия не станет <b>такой же длины</b>, как верхняя. Потом нажми «Проверить». Это иллюзия Мюллера-Лайера.</p>
+        <div class="paper">
+          <svg viewBox="0 0 600 200" aria-label="Две линии со стрелками на концах">
+            <g stroke="#0F1F3D" stroke-width="4" stroke-linecap="round" fill="none">
+              <line x1="190" y1="55" x2="410" y2="55"/>
+              <polyline points="160,30 190,55 160,80"/><polyline points="440,30 410,55 440,80"/>
+              <line id="mlLine" x1="0" y1="145" x2="0" y2="145"/>
+              <polyline id="mlL"/><polyline id="mlR"/>
+            </g>
+            <g id="mlGuides" stroke="#B42318" stroke-width="2" stroke-dasharray="6 6" opacity="0">
+              <line x1="190" y1="10" x2="190" y2="190"/><line x1="410" y1="10" x2="410" y2="190"/>
+            </g>
+          </svg>
+        </div>
+        <label for="mlRange" class="caption">Длина нижней линии</label>
+        <input type="range" id="mlRange" min="150" max="320" value="170">
+        <div class="row"><button id="mlCheck">Проверить</button><button class="ghost" id="mlReset">Сначала</button></div>
+        <div class="result" id="mlResult" role="status"></div>
+      </div></article>
+<article data-view="circles" data-cat="vision" data-title="Круги Эббингауза" hidden><p class="tag">Зрение</p><h2>Круги Эббингауза</h2><p>Глаза похожи на камеру, но «фотографию» обрабатывает мозг. Он учитывает окружение, освещение и перспективу, и из-за этого размеры, цвета и линии меняются прямо на глазах.</p><div class="demo">
+        
+        <p>Какой оранжевый круг больше?</p>
+        <div class="paper">
+          <svg viewBox="0 0 400 220" aria-label="Два оранжевых круга в окружении больших и маленьких кругов">
+            <g id="ebSurround" fill="#9AA6BA">
+              <circle cx="100" cy="40" r="34"/><circle cx="100" cy="180" r="34"/><circle cx="30" cy="110" r="34"/><circle cx="170" cy="110" r="34"/>
+              <circle cx="288" cy="80" r="9"/><circle cx="288" cy="140" r="9"/><circle cx="258" cy="110" r="9"/><circle cx="318" cy="110" r="9"/>
+              <circle cx="267" cy="89" r="9"/><circle cx="309" cy="89" r="9"/><circle cx="267" cy="131" r="9"/><circle cx="309" cy="131" r="9"/>
+            </g>
+            <circle cx="100" cy="110" r="20" fill="#F08C00"/><circle cx="288" cy="110" r="20" fill="#F08C00"/>
+          </svg>
+        </div>
+        <div class="row"><button id="ebBtn" aria-pressed="false">Убрать соседей</button></div>
+        <div class="result" id="ebResult" role="status">Они одинаковые. Мозг оценивает размер <b>в сравнении</b>: рядом с большими круг кажется маленьким, рядом с маленькими — большим.</div>
+      </div></article>
+<article data-view="cafe" data-cat="vision" data-title="Кривые линии в кафе" hidden><p class="tag">Зрение</p><h2>Кривые линии в кафе</h2><p>Глаза похожи на камеру, но «фотографию» обрабатывает мозг. Он учитывает окружение, освещение и перспективу, и из-за этого размеры, цвета и линии меняются прямо на глазах.</p><div class="demo">
+        
+        <p>Серые полосы между рядами кажутся наклонными. Так ли это?</p>
+        <div class="paper">
+          <svg viewBox="0 0 400 230" id="cafe" aria-label="Узор из чёрных и белых плиток, ряды сдвинуты"></svg>
+        </div>
+        <div class="row"><button id="cafeBtn" aria-pressed="false">Приложить линейку</button></div>
+        <div class="result" id="cafeResult" role="status">Все линии <b>строго параллельны</b>. Сдвинутые плитки сбивают мозг, и ему кажется, что линии сходятся клином. Эту иллюзию заметили на стене кафе в Англии, отсюда название.</div>
+      </div></article>
+<article data-view="dots" data-cat="vision" data-title="Призрачные точки" hidden><p class="tag">Зрение</p><h2>Призрачные точки</h2><p>Глаза похожи на камеру, но «фотографию» обрабатывает мозг. Он учитывает окружение, освещение и перспективу, и из-за этого размеры, цвета и линии меняются прямо на глазах.</p><div class="demo">
+        
+        <p>Посмотри на сетку. На перекрёстках белых линий мелькают серые точки. Попробуй поймать одну взглядом.</p>
+        <div class="paper">
+          <svg viewBox="0 0 300 300" id="hermann" aria-label="Сетка Германа: чёрные квадраты с белыми промежутками"></svg>
+        </div>
+        <p class="caption">Точек нет. Когда смотришь прямо на перекрёсток, точка исчезает, а в соседних появляется. Так клетки сетчатки «усиливают контраст» и ошибаются. Это сетка Германа.</p>
+      </div></article>
+<article data-view="afterimage" data-cat="vision" data-title="Картинка, которой нет" hidden><p class="tag">Зрение</p><h2>Картинка, которой нет</h2><p>Глаза похожи на камеру, но «фотографию» обрабатывает мозг. Он учитывает окружение, освещение и перспективу, и из-за этого размеры, цвета и линии меняются прямо на глазах.</p><div class="demo">
+        
+        <p>Смотри на чёрную точку в центре 20 секунд, не отводя взгляд. Потом картинка сменится белым листом.</p>
+        <div class="after" id="after">
+          <span class="count" id="afterCount"></span>
+          <svg viewBox="0 0 300 180" width="300" height="180" id="afterImg" aria-label="Бирюзовый и жёлтый прямоугольники с точкой посередине">
+            <rect x="0" y="0" width="150" height="180" fill="#00B4C8"/>
+            <rect x="150" y="0" width="150" height="180" fill="#FFD000"/>
+            <circle cx="150" cy="90" r="5" fill="#000"/>
+          </svg>
+        </div>
+        <div class="row"><button id="afterBtn">Начать</button></div>
+        <div class="result" id="afterResult" role="status">Видишь на белом бледно-красное и синее пятна? Их там нет. Клетки глаза, которые долго смотрели на бирюзовый и жёлтый, «устали», и мозг показывает противоположные цвета. Это называется послеобраз.</div>
+      </div></article>
+<article data-view="witness" data-cat="memory" data-title="Свидетель" hidden><p class="tag">Память</p><h2>Свидетель</h2><p>Память — не видеозапись. Каждый раз, когда мы что-то вспоминаем, мозг заново собирает историю из кусочков и может незаметно добавить лишнее. Психолог Элизабет Лофтус показала, что одного вопроса с подсказкой бывает достаточно, чтобы человек «вспомнил» то, чего не было.</p><div class="demo">
+      
+      <p>Сейчас 10 секунд будет видна картинка улицы. Рассмотри её внимательно, потом ответь на вопросы, как настоящий свидетель.</p>
+      <div class="paper" id="sceneBox" hidden>
+        <svg viewBox="0 0 600 320" aria-label="Улица: дома, деревья, машина, человек с зонтом, светофор">
+          <rect width="600" height="320" fill="#EEF2F7"/>
+          <rect x="0" y="240" width="600" height="80" fill="#9AA6BA"/>
+          <rect x="0" y="276" width="600" height="6" fill="#FFFFFF" opacity=".8"/>
+          <rect x="360" y="70" width="200" height="170" fill="#C9D1DE"/>
+          <rect x="390" y="85" width="140" height="34" fill="#0F1F3D"/>
+          <text x="460" y="109" text-anchor="middle" font-family="Golos Text,sans-serif" font-size="20" font-weight="600" fill="#FFFFFF">Кафе</text>
+          <rect x="385" y="140" width="50" height="45" fill="#FFFFFF"/><rect x="485" y="140" width="50" height="45" fill="#FFFFFF"/>
+          <rect x="440" y="180" width="40" height="60" fill="#6B7280"/>
+          <rect x="62" y="170" width="12" height="70" fill="#7A5230"/><circle cx="68" cy="150" r="38" fill="#3E8E4F"/>
+          <rect x="152" y="180" width="12" height="60" fill="#7A5230"/><circle cx="158" cy="160" r="30" fill="#3E8E4F"/>
+          <rect x="230" y="120" width="10" height="120" fill="#4B5563"/>
+          <rect x="220" y="70" width="30" height="64" rx="6" fill="#1F2937"/>
+          <circle cx="235" cy="84" r="8" fill="#4B5563"/><circle cx="235" cy="102" r="8" fill="#4B5563"/><circle cx="235" cy="120" r="8" fill="#22C55E"/>
+          <g transform="translate(290,252)">
+            <rect x="0" y="0" width="120" height="30" rx="6" fill="#D9283A"/>
+            <path d="M20 0 L35 -22 L85 -22 L100 0 Z" fill="#D9283A"/>
+            <rect x="40" y="-18" width="18" height="15" fill="#DDEBFF"/><rect x="62" y="-18" width="18" height="15" fill="#DDEBFF"/>
+            <circle cx="28" cy="32" r="11" fill="#1F2937"/><circle cx="92" cy="32" r="11" fill="#1F2937"/>
+          </g>
+          <g transform="translate(560,180)">
+            <circle cx="0" cy="0" r="9" fill="#0F1F3D"/>
+            <line x1="0" y1="9" x2="0" y2="38" stroke="#0F1F3D" stroke-width="5"/>
+            <line x1="0" y1="38" x2="-9" y2="60" stroke="#0F1F3D" stroke-width="5"/><line x1="0" y1="38" x2="9" y2="60" stroke="#0F1F3D" stroke-width="5"/>
+            <line x1="0" y1="20" x2="-12" y2="-6" stroke="#0F1F3D" stroke-width="4"/><line x1="-12" y1="-6" x2="-12" y2="-30" stroke="#0F1F3D" stroke-width="2"/>
+            <path d="M-40 -30 Q-12 -62 16 -30 Z" fill="#FACC15"/>
+          </g>
+        </svg>
+      </div>
+      <div class="flash" id="sceneWait">Картинка появится здесь</div>
+      <div class="row"><button id="witStart">Показать картинку</button></div>
+      <div id="witQs" hidden></div>
+      <div class="row" id="witCheckRow" hidden><button id="witCheck">Проверить ответы</button></div>
+      <div class="result" id="witResult" role="status"></div>
+    </div></article>
+<article data-view="words" data-cat="memory" data-title="Список слов" hidden><p class="tag">Память</p><h2>Список слов</h2><p>Память — не видеозапись. Каждый раз, когда мы что-то вспоминаем, мозг заново собирает историю из кусочков и может незаметно добавить лишнее. Психолог Элизабет Лофтус показала, что одного вопроса с подсказкой бывает достаточно, чтобы человек «вспомнил» то, чего не было.</p><div class="demo">
+      
+      <p>На экране по одному появятся 14 слов. Просто постарайся их запомнить.</p>
+      <div class="flash" id="flash" aria-live="polite">Готов?</div>
+      <div class="row"><button id="drmStart">Показать слова</button></div>
+      <div id="drmTest" hidden>
+        <p><b>Отметь слова, которые были в списке.</b> Не подсматривай!</p>
+        <div class="checks" id="checks"></div>
+        <div class="row"><button id="drmCheck">Проверить ответы</button></div>
+      </div>
+      <div class="result" id="drmResult" role="status"></div>
+    </div></article>
+<article data-view="mandela-about" data-cat="mandela-effect" data-title="Что это такое" hidden><p class="tag">Эффект Манделы</p><h2>Что это такое</h2><p>Так называют случаи, когда <span class="mark">много людей одинаково помнят то, чего не было</span>. Название придумала Фиона Брум: она была уверена, что Нельсон Мандела умер в тюрьме в 1980-х, и оказалось, что так «помнят» тысячи людей. На самом деле он вышел на свободу в 1990 году, стал президентом ЮАР и умер в 2013-м.</p>
+    <p>Почему так бывает? Мозг хранит не точные копии, а «схемы». Если что-то похоже на привычный шаблон (у богатого старичка в цилиндре должен быть монокль, у известного шоколада — дефис), память дорисовывает недостающее. А когда люди обсуждают ошибку друг с другом, она закрепляется ещё сильнее.</p>
+
+    </article>
+<article data-view="mandela" data-cat="mandela-effect" data-title="Как было на самом деле?" hidden><p class="tag">Эффект Манделы</p><h2>Как было на самом деле?</h2><p>9 вопросов о том, что многие помнят неправильно.</p><div class="demo">
+      
+      <p>Выбери вариант, который кажется тебе правильным. Многие удивятся ответам.</p>
+      <div id="mandelaQs"></div>
+      <div class="score" id="mScore" role="status">Отвечено 0 из 9</div>
+    </div></article>
+<article data-view="mandela-class" data-cat="mandela-effect" data-title="Игра для всего класса" hidden><p class="tag">Эффект Манделы</p><h2>Игра для всего класса</h2><div class="demo">
+      
+      <p>Попробуйте вместе: каждый на листочке рисует по памяти любой знакомый всем предмет, например циферблат часов в классе, логотип школы или обложку учебника. Потом сравните рисунки с оригиналом. Обычно у многих появляются одинаковые ошибки, а значит, мозг дорисовывает картинку по общему шаблону.</p>
+    </div></article>
+<article data-view="change" data-cat="attention" data-title="Найди изменение" hidden><p class="tag">Внимание</p><h2>Найди изменение</h2><p>Внимание похоже на фонарик: что попало в луч, мы видим ярко, а остальное почти не замечаем. Мозг заполняет «тёмные места» тем, что ожидает увидеть.</p><div class="demo">
+      
+      <p>Картинка будет мигать, и после каждого мигания <b>одна фигура меняется</b>. Нажми на неё, как только заметишь. Обычно это занимает намного больше времени, чем кажется.</p>
+      <div class="cb" id="cb"></div>
+      <div class="row"><button id="cbStart">Начать</button><button class="ghost" id="cbGive" disabled>Показать ответ</button><span class="caption" id="cbInfo"></span></div>
+      <div class="result" id="cbResult" role="status"></div>
+    </div></article>
+<article data-view="stroop" data-cat="attention" data-title="Тест Струпа" hidden><p class="tag">Внимание</p><h2>Тест Струпа</h2><p>Внимание похоже на фонарик: что попало в луч, мы видим ярко, а остальное почти не замечаем. Мозг заполняет «тёмные места» тем, что ожидает увидеть.</p><div class="demo">
+        
+        <p>Нажимай кнопку <b>цвета, которым написано слово</b>, а не того, что оно означает. Два раунда по 8 слов.</p>
+        <div class="stroop-word" id="sWord" aria-live="polite"><span style="color:#6B7280;font-size:1.1rem;font-family:'Golos Text',sans-serif;font-weight:500">Нажми «Начать»</span></div>
+        <div class="colors" id="sBtns">
+          <button class="c-red" data-c="red" disabled>Красный</button>
+          <button class="c-blue" data-c="blue" disabled>Синий</button>
+          <button class="c-green" data-c="green" disabled>Зелёный</button>
+          <button class="c-yellow" data-c="yellow" disabled>Жёлтый</button>
+        </div>
+        <div class="row"><button id="sStart">Начать</button><span id="sInfo" class="caption"></span></div>
+        <div class="result" id="sResult" role="status"></div>
+      </div></article>
+<article data-view="letters" data-cat="attention" data-title="Посчитай буквы" hidden><p class="tag">Внимание</p><h2>Посчитай буквы</h2><p>Внимание похоже на фонарик: что попало в луч, мы видим ярко, а остальное почти не замечаем. Мозг заполняет «тёмные места» тем, что ожидает увидеть.</p><div class="demo">
+        
+        <p>Сколько раз в предложении встречается буква <b>«о»</b>? Считай один раз и быстро.</p>
+        <div class="sentence" id="sent"></div>
+        <div class="row"><input type="number" id="letN" min="0" max="99" aria-label="Сколько букв «о»"><button id="letCheck">Проверить</button></div>
+        <div class="result" id="letResult" role="status"></div>
+      </div></article>
+<article data-view="scramble" data-cat="attention" data-title="Прочитай быстро" hidden><p class="tag">Внимание</p><h2>Прочитай быстро</h2><p>Внимание похоже на фонарик: что попало в луч, мы видим ярко, а остальное почти не замечаем. Мозг заполняет «тёмные места» тем, что ожидает увидеть.</p><div class="demo">
+        
+        <div class="sentence">Мзог чатеит солва цликеом, понотму нам не вжано, в кокам пряокде сятот бкувы внтури, лишь бы пеарвя и псоелндяя былии на свиох мсеатх.</div>
+        <p class="caption">Получилось? Мозг узнаёт слово по общему виду и началу с концом, а середину достраивает сам. Правда, с длинными и незнакомыми словами этот фокус работает хуже.</p>
+      </div></article>
+<article data-view="double" data-cat="attention" data-title="Найди ошибку" hidden><p class="tag">Внимание</p><h2>Найди ошибку</h2><p>Внимание похоже на фонарик: что попало в луч, мы видим ярко, а остальное почти не замечаем. Мозг заполняет «тёмные места» тем, что ожидает увидеть.</p><div class="demo">
+        
+        <div class="sentence" style="text-align:center">Птица<br>в в небе<br>летит высоко</div>
+        <div class="row"><button class="ghost" id="dupBtn">Показать</button></div>
+        <div class="result" id="dupResult" role="status">Предлог <b>«в»</b> повторяется дважды, на стыке строк. Большинство не замечает: мозг читает смысл, а не каждое слово по отдельности. Поэтому свои тексты лучше перечитывать вслух или просить кого-то проверить.</div>
+      </div></article>
+<article data-view="habit" data-cat="help" data-title="Привычка из 4 шагов" hidden><p class="tag">Как себе помочь</p><h2>Привычка из 4 шагов</h2><p>Полностью «выключить» эти ошибки нельзя: они встроены в мозг каждого человека. Но можно научиться замечать их и проверять себя. Вот короткая привычка, которая работает почти в любой ситуации.</p>
+
+    <ol class="steps">
+      <li><b>Пауза</b><span>Остановись на пару секунд, прежде чем делать выводы или спорить.</span></li>
+      <li><b>Сомнение</b><span>Спроси себя: «Я это точно видел и помню или мозг мог достроить?»</span></li>
+      <li><b>Проверка</b><span>Измерь, перечитай, найди фото, переписку или запись.</span></li>
+      <li><b>Второе мнение</b><span>Спроси другого человека. Чужой взгляд ловит то, что пропустил твой.</span></li>
+    </ol>
+
+    </article>
+<article data-view="tips" data-cat="help" data-title="Что делать в разных ситуациях" hidden><p class="tag">Как себе помочь</p><h2>Что делать в разных ситуациях</h2>
+
+    <details>
+      <summary>Я уверен в воспоминании, а другие помнят иначе</summary>
+      <ul>
+        <li>Помни: <b>уверенность не равна точности</b>. Яркое и подробное воспоминание тоже может быть неверным.</li>
+        <li>Ищи «внешнюю память»: фотографии, сообщения, заметки, даты в календаре.</li>
+        <li>Не превращай разговор в спор «кто прав». Скорее всего, ошибаются оба понемногу.</li>
+        <li>Записывай важное сразу: договорённости, домашние задания, кто что обещал.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Все вокруг помнят одно и то же, но это неправда (эффект Манделы)</summary>
+      <ul>
+        <li>То, что многие помнят одинаково, ещё не доказательство. Общий шаблон обманывает всех сразу.</li>
+        <li>Проверяй по первоисточнику: оригинальная упаковка, архивная фотография, официальный сайт.</li>
+        <li>Не верь видео и постам, где эффект Манделы объясняют «параллельными мирами». Объяснение гораздо проще: так работает память.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Помогаю другу вспомнить, что произошло</summary>
+      <ul>
+        <li>Сначала дай человеку рассказать всё самому, не перебивая.</li>
+        <li>Задавай <b>открытые</b> вопросы: «Что ты видел?» вместо «Там же была собака, да?». В игре «Свидетель» видно, как такие вопросы сбивают.</li>
+        <li>Не подсказывай и не дави. Подсказка легко становится частью чужого воспоминания.</li>
+        <li>Если речь о чём-то серьёзном (драка, авария, кража), лучше сразу записать рассказ и обратиться к взрослым.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Не уверен в том, что вижу</summary>
+      <ul>
+        <li>Посмотри с другой точки, при другом свете, подойди ближе.</li>
+        <li>Если важна длина, расстояние или вес, используй линейку, рулетку, весы.</li>
+        <li>В темноте и сумерках мозг ошибается чаще всего: на дороге будь особенно осторожен.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Делаю важное задание и боюсь что-то пропустить</summary>
+      <ul>
+        <li>Перечитывай текст вслух или медленно, пальцем по строке, — так ловятся повторы и опечатки.</li>
+        <li>Делай что-то одно за раз: при переключении между делами внимание теряет детали.</li>
+        <li>Используй списки и чек-листы вместо того, чтобы держать всё в голове.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Устал, не выспался, волнуюсь</summary>
+      <ul>
+        <li>Недосып, стресс и голод заметно ухудшают внимание и память.</li>
+        <li>Не принимай важных решений в таком состоянии, если можно подождать.</li>
+        <li>Перед контрольной сон помогает больше, чем ночное повторение.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Читаю новости и посты в интернете</summary>
+      <ul>
+        <li>Мозг охотнее верит тому, что совпадает с его мнением. Это называют предвзятостью подтверждения.</li>
+        <li>Чем чаще мы видим фразу, тем правдивее она кажется, даже если это неправда.</li>
+        <li>Проверяй источник и ищи то же самое на других сайтах, прежде чем пересылать.</li>
+      </ul>
+    </details>
+
+    </article>
+<article data-view="doctor" data-cat="help" data-title="Когда нужен врач" hidden><p class="tag">Как себе помочь</p><h2>Когда нужен врач</h2><div class="doctor">
+      
+      <p style="margin-bottom:0">Обычные иллюзии и ошибки памяти бывают у всех. Но если человек часто видит или слышит то, чего нет, надолго теряет память о событиях, чувствует, что мир вокруг «ненастоящий», или это началось после удара головой, стоит рассказать взрослым и обратиться к врачу. Это не стыдно: так же, как пойти к окулисту, если плохо видно.</p>
+    </div>
+  </article>
+</div></div></div>
+<main id="whyView" class="solo" hidden><div class="wrap"><a class="back" href="#">‹ На главную</a><h2>Почему мозг нас обманывает</h2><p>Мозг получает огромный поток сигналов от глаз и ушей и не успевает разобрать всё подробно. Поэтому он <span class="mark">достраивает картинку</span>: сравнивает новое с прошлым опытом и угадывает, что, скорее всего, происходит. Обычно догадки верные и экономят нам время и силы.</p>
+    <p>Иногда эти «короткие пути» дают сбой. Тогда мы видим то, чего нет, уверенно вспоминаем то, чего не было, и не замечаем очевидного. Это не глупость и не болезнь, а особенность устройства мозга. Знать о ней полезно: так проще не ошибиться в важный момент.</p>
+  <div class="next"><a class="primary" href="#vision">Начать с раздела «Зрение»</a><a href="#">На главную</a></div></div></main>
+<footer>
+  <div class="wrap">
+    <p><b>Mindtrick</b> — учебный проект о том, как мозг обманывает человека и как этому противостоять.</p>
+    <p>Использованы известные эксперименты и явления: иллюзия Мюллера-Лайера, круги Эббингауза, иллюзия «стена кафе», сетка Германа, послеобраз, эксперименты Элизабет Лофтус, эксперимент Рёдигера и Макдермотт с ложными словами, слепота к изменениям, тест Струпа, эффект Манделы.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function $(id){return document.getElementById(id);}
+
+  /* Hero */
+  var heroOn=false;
+  $('heroBtn').addEventListener('click',function(){
+    heroOn=!heroOn;
+    $('heroBg').setAttribute('fill',heroOn?'#BFC5CF':'url(#g)');
+    $('heroBridge').setAttribute('opacity',heroOn?'1':'0');
+    this.textContent=heroOn?'Вернуть фон':'Убрать фон';
+    this.setAttribute('aria-pressed',heroOn);
+    $('heroCap').textContent=heroOn?'Без фона видно: это один и тот же серый. Мозг «вычитает» окружение и подстраивает цвет.':'Эти два квадрата одного цвета, но левый кажется светлее правого.';
+  });
+
+  /* Мюллер-Лайер */
+  var range=$('mlRange');
+  function drawML(){
+    var len=+range.value,x1=300-len/2,x2=300+len/2,y=145;
+    $('mlLine').setAttribute('x1',x1);$('mlLine').setAttribute('x2',x2);
+    $('mlL').setAttribute('points',(x1+30)+','+(y-25)+' '+x1+','+y+' '+(x1+30)+','+(y+25));
+    $('mlR').setAttribute('points',(x2-30)+','+(y-25)+' '+x2+','+y+' '+(x2-30)+','+(y+25));
+  }
+  range.addEventListener('input',drawML);drawML();
+  $('mlCheck').addEventListener('click',function(){
+    var diff=+range.value-220,pct=Math.round(Math.abs(diff)/220*100),msg;
+    $('mlGuides').setAttribute('opacity','1');
+    if(Math.abs(diff)<=4) msg='Почти идеально! Ты справился с иллюзией. Большинство людей делают нижнюю линию заметно длиннее.';
+    else if(diff>0) msg='Твоя линия <b>длиннее на '+diff+' px</b> (примерно на '+pct+'%). Красные пунктиры показывают настоящую длину верхней. «Усы» наружу удлиняют линию в наших глазах, стрелки внутрь укорачивают.';
+    else msg='Твоя линия <b>короче на '+(-diff)+' px</b> (примерно на '+pct+'%). Красные пунктиры показывают настоящую длину верхней.';
+    $('mlResult').innerHTML=msg;$('mlResult').classList.add('show');
+  });
+  $('mlReset').addEventListener('click',function(){range.value=170;drawML();$('mlGuides').setAttribute('opacity','0');$('mlResult').classList.remove('show');});
+
+  /* Эббингауз */
+  var ebOn=false;
+  $('ebBtn').addEventListener('click',function(){
+    ebOn=!ebOn;$('ebSurround').style.opacity=ebOn?'0':'1';
+    this.textContent=ebOn?'Вернуть соседей':'Убрать соседей';
+    this.setAttribute('aria-pressed',ebOn);$('ebResult').classList.add('show');
+  });
+
+  /* Стена кафе */
+  (function(){
+    var s='',offs=[0,12,24,12],h=30,m=3;
+    for(var i=0;i<7;i++){
+      var y=i*(h+m);
+      for(var j=-1;j<6;j++){s+='<rect x="'+(j*80+offs[i%4])+'" y="'+y+'" width="40" height="'+h+'" fill="#000"/>';}
+      s+='<rect x="0" y="'+(y+h)+'" width="400" height="'+m+'" fill="#8A8F99"/>';
+    }
+    s+='<g id="cafeRuler" stroke="#B42318" stroke-width="1.5" opacity="0">';
+    for(var k=0;k<7;k++){var yy=k*(h+m)+h+1.5;s+='<line x1="0" y1="'+yy+'" x2="400" y2="'+yy+'"/>';}
+    s+='</g>';
+    $('cafe').innerHTML=s;
+  })();
+  var cafeOn=false;
+  $('cafeBtn').addEventListener('click',function(){
+    cafeOn=!cafeOn;document.getElementById('cafeRuler').setAttribute('opacity',cafeOn?'1':'0');
+    this.textContent=cafeOn?'Убрать линейку':'Приложить линейку';
+    this.setAttribute('aria-pressed',cafeOn);$('cafeResult').classList.add('show');
+  });
+
+  /* Сетка Германа */
+  (function(){
+    var s='<rect width="300" height="300" fill="#FFFFFF"/>';
+    for(var i=0;i<5;i++)for(var j=0;j<5;j++)s+='<rect x="'+(6+i*58)+'" y="'+(6+j*58)+'" width="48" height="48" fill="#000"/>';
+    $('hermann').innerHTML=s;
+  })();
+
+  /* Послеобраз */
+  var afterTimer=null;
+  $('afterBtn').addEventListener('click',function(){
+    var btn=this,left=20;btn.disabled=true;$('afterResult').classList.remove('show');
+    $('afterImg').style.visibility='visible';
+    $('afterImg').querySelectorAll('rect').forEach(function(r){r.style.opacity='1';});
+    $('afterCount').textContent=left+' с';
+    afterTimer=setInterval(function(){
+      left--;$('afterCount').textContent=left+' с';
+      if(left<=0){
+        clearInterval(afterTimer);
+        $('afterImg').querySelectorAll('rect').forEach(function(r){r.style.opacity='0';});
+        $('afterCount').textContent='Смотри на точку!';
+        $('afterResult').classList.add('show');
+        btn.disabled=false;btn.textContent='Ещё раз';
+      }
+    },1000);
+  });
+
+  /* Свидетель */
+  var witQs=[
+    {q:'Какого цвета была машина?',o:['Красная','Синяя','Белая'],a:0,fb:'Машина была красная.'},
+    {q:'Сколько деревьев было на картинке?',o:['Одно','Два','Три'],a:1,fb:'Деревьев было два.'},
+    {q:'Какой породы была собака у дерева?',o:['Такса','Овчарка','Собаки не было'],a:2,trap:true,fb:'Собаки не было! Вопрос был с подвохом: он уже «подсказал», что собака была.'},
+    {q:'Что было написано на вывеске?',o:['Кафе','Аптека','Хлеб'],a:0,fb:'На вывеске было «Кафе».'},
+    {q:'Какой сигнал горел на светофоре?',o:['Красный','Жёлтый','Зелёный'],a:2,fb:'Горел зелёный.'},
+    {q:'Сколько птиц сидело на проводах?',o:['Две','Пять','Птиц и проводов не было'],a:2,trap:true,fb:'Ни птиц, ни проводов не было. Ещё один вопрос-ловушка.'},
+    {q:'Какого цвета был зонт у человека?',o:['Чёрный','Жёлтый','Зонта не было'],a:1,fb:'Зонт был жёлтый.'}
+  ];
+  $('witStart').addEventListener('click',function(){
+    var btn=this,left=10;btn.disabled=true;
+    $('witQs').hidden=true;$('witCheckRow').hidden=true;$('witResult').classList.remove('show');
+    $('sceneWait').hidden=true;$('sceneBox').hidden=false;
+    btn.textContent='Осталось '+left+' с';
+    var t=setInterval(function(){
+      left--;btn.textContent='Осталось '+left+' с';
+      if(left<=0){
+        clearInterval(t);$('sceneBox').hidden=true;$('sceneWait').hidden=false;
+        $('sceneWait').textContent='Картинка скрыта';
+        var h='';
+        witQs.forEach(function(x,i){
+          h+='<div class="qblock" id="wq'+i+'"><p>'+x.q+'</p>';
+          x.o.forEach(function(o,k){h+='<label><input type="radio" name="wq'+i+'" value="'+k+'"> '+o+'</label>';});
+          h+='<div class="fb">'+x.fb+'</div></div>';
+        });
+        $('witQs').innerHTML=h;$('witQs').hidden=false;$('witCheckRow').hidden=false;
+        btn.disabled=false;btn.textContent='Пройти ещё раз';
+      }
+    },1000);
+  });
+  $('witCheck').addEventListener('click',function(){
+    var ok=0,trapped=0;
+    witQs.forEach(function(x,i){
+      var c=document.querySelector('input[name="wq'+i+'"]:checked'),v=c?+c.value:-1,blk=$('wq'+i);
+      blk.classList.remove('ok','no');blk.classList.add(v===x.a?'ok':'no');
+      if(v===x.a)ok++;else if(x.trap&&v>=0)trapped++;
+    });
+    $('witResult').innerHTML='Правильно: <b>'+ok+' из '+witQs.length+'</b>. '
+      +(trapped?'Ты попался на вопрос-ловушку '+trapped+' раз: вопрос уже «сообщал», что собака или птицы были, и память послушно их дорисовала. ':'Ты не попался на вопросы-ловушки, отличный результат! ')
+      +'Именно так подсказки в вопросах меняют показания настоящих свидетелей. Поэтому полицейские и психологи учатся задавать вопросы без подсказок.';
+    $('witResult').classList.add('show');
+  });
+
+  /* Список слов (DRM) */
+  var words=['кровать','отдых','проснуться','усталость','мечта','дремать','одеяло','зевать','подушка','храпеть','ночь','тишина','будильник','пижама'];
+  var testItems=[['подушка',1],['сон',0,'lure'],['храпеть',1],['машина',0],['дремать',1],['стол',0],['одеяло',1],['кошка',0]];
+  $('drmStart').addEventListener('click',function(){
+    var btn=this,i=0;btn.disabled=true;$('drmTest').hidden=true;$('drmResult').classList.remove('show');
+    (function next(){
+      if(i<words.length){$('flash').textContent=words[i++];setTimeout(next,1300);}
+      else{
+        $('flash').textContent='Готово!';
+        var h='';testItems.forEach(function(t,k){h+='<label><input type="checkbox" data-k="'+k+'"> '+t[0]+'</label>';});
+        $('checks').innerHTML=h;$('drmTest').hidden=false;btn.disabled=false;btn.textContent='Пройти ещё раз';
+      }
+    })();
+  });
+  $('drmCheck').addEventListener('click',function(){
+    var lure=false;
+    $('checks').querySelectorAll('label').forEach(function(lab){
+      var cb=lab.querySelector('input'),t=testItems[+cb.dataset.k];
+      lab.classList.remove('lure','hit');
+      if(t[2]){lab.classList.add('lure');if(cb.checked)lure=true;}else if(t[1])lab.classList.add('hit');
+    });
+    $('drmResult').innerHTML=(lure
+      ?'Ты отметил слово <span class="mark">«сон»</span>. Его <b>не было</b> в списке! Все слова были связаны со сном, и мозг сам «дописал» самое подходящее.'
+      :'Ты не попался: слова <span class="mark">«сон»</span> в списке не было, хотя все слова были про сон. В похожем эксперименте его «вспоминает» больше половины людей.')
+      +' Зелёные рамки — слова, которые действительно были.';
+    $('drmResult').classList.add('show');
+  });
+
+  /* Эффект Манделы */
+  var mq=[
+    {q:'Есть ли монокль у дядюшки из игры «Монополия»?',o:['Да, в одном глазу','Нет, монокля нет'],a:1,w:'Монокля нет и никогда не было. Его часто путают с другим рекламным персонажем — арахисом в цилиндре, у которого монокль есть.'},
+    {q:'Какой кончик хвоста у покемона Пикачу?',o:['Чёрный','Без чёрного кончика'],a:1,w:'Чёрного кончика на хвосте нет, чёрные только кончики ушей. Мозг перенёс их на хвост.'},
+    {q:'Как пишется название шоколада KitKat?',o:['Kit-Kat, с дефисом','KitKat, без дефиса'],a:1,w:'Дефиса в логотипе нет. Многие помнят его, потому что так пишутся многие похожие названия.'},
+    {q:'Как сидит знаменитая скульптура «Мыслитель» Родена?',o:['Рука у лба','Рука под подбородком'],a:1,w:'Мыслитель подпирает подбородок тыльной стороной ладони. Жест «рука у лба» мы чаще видим у людей, которые расстроены или забыли что-то.'},
+    {q:'Есть ли знаменитый портрет короля Генриха VIII с ножкой индейки в руке?',o:['Да, известная картина','Нет, такого портрета нет'],a:1,w:'Такого портрета нет. Образ сложился из фильмов и карикатур, а память превратила его в «картину».'},
+    {q:'Что случилось с Нельсоном Манделой?',o:['Умер в тюрьме в 1980-х','Вышел из тюрьмы и стал президентом'],a:1,w:'Мандела вышел на свободу в 1990 году, стал президентом ЮАР и умер в 2013-м. Эта ошибка и дала название эффекту.'},
+    {q:'Какого цвета робот C-3PO из «Звёздных войн»?',o:['Весь золотой','Золотой, но часть ноги серебристая'],a:1,w:'В первых фильмах у него серебристая нижняя часть одной ноги. Мы запоминаем главное (золотой робот), а детали теряем.'},
+    {q:'Есть ли рог изобилия в логотипе одежды Fruit of the Loom?',o:['Да, фрукты сыплются из рога','Нет, только фрукты'],a:1,w:'Рога изобилия в логотипе нет, только фрукты. Мозг дорисовал знакомый шаблон «фрукты в корзинке или роге».'},
+    {q:'Где находится Новая Зеландия относительно Австралии?',o:['К северо-востоку','К юго-востоку'],a:1,w:'Новая Зеландия лежит к юго-востоку от Австралии. Многие «видят» её севернее, потому что редко смотрят на карту внимательно.'}
+  ];
+  var mAns=0,mHit=0;
+  (function(){
+    var h='';
+    mq.forEach(function(x,i){
+      h+='<div class="mq" id="mq'+i+'"><b>'+(i+1)+'. '+x.q+'</b><div class="opts">';
+      x.o.forEach(function(o,k){h+='<button data-i="'+i+'" data-k="'+k+'">'+o+'</button>';});
+      h+='</div><p class="why"></p></div>';
+    });
+    $('mandelaQs').innerHTML=h;
+    $('mandelaQs').addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      var i=+b.dataset.i,k=+b.dataset.k,x=mq[i],box=$('mq'+i);
+      if(box.classList.contains('done'))return;
+      box.classList.add('done');mAns++;
+      box.querySelectorAll('button').forEach(function(bb){bb.disabled=true;bb.style.opacity='1';if(+bb.dataset.k===x.a)bb.classList.add('right');});
+      if(k===x.a){mHit++;box.querySelector('.why').innerHTML='<b>Верно!</b> '+x.w;}
+      else{b.classList.add('wrong');box.querySelector('.why').innerHTML='<b>Это эффект Манделы.</b> '+x.w;}
+      var txt='Отвечено '+mAns+' из '+mq.length+' · верно '+mHit;
+      if(mAns===mq.length)txt+=(mHit>=7?' · отличная память!':' · твой мозг, как и у всех, дорисовывает детали');
+      $('mScore').textContent=txt;
+    });
+  })();
+
+  /* Слепота к изменениям */
+  var pal=['#0F1F3D','#6B7280','#3B6FB6','#B8C0CC'],shapes=['c','s','t'],cbA,cbB,cbIdx,cbLoop=null,cbT0,cbPhase;
+  function shp(o){
+    if(o.s==='c')return '<circle cx="20" cy="20" r="14" fill="'+o.c+'"/>';
+    if(o.s==='s')return '<rect x="7" y="7" width="26" height="26" fill="'+o.c+'"/>';
+    return '<polygon points="20,5 35,34 5,34" fill="'+o.c+'"/>';
+  }
+  function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+  function cbRender(arr){
+    var btns=$('cb').querySelectorAll('button');
+    arr.forEach(function(o,i){btns[i].innerHTML='<svg viewBox="0 0 40 40" width="100%" aria-hidden="true">'+shp(o)+'</svg>';});
+  }
+  (function(){var h='';for(var i=0;i<24;i++)h+='<button data-i="'+i+'" aria-label="Фигура '+(i+1)+'" disabled></button>';$('cb').innerHTML=h;
+    var arr=[];for(var j=0;j<24;j++)arr.push({s:rnd(shapes),c:rnd(pal)});cbRender(arr);})();
+  function cbStop(){clearTimeout(cbLoop);cbLoop=null;$('cb').classList.remove('blank');$('cb').querySelectorAll('button').forEach(function(b){b.disabled=true;});$('cbGive').disabled=true;$('cbStart').disabled=false;$('cbStart').textContent='Ещё раз';}
+  function cbTick(){
+    var seq=[['A',650],['x',220],['B',650],['x',220]],p=seq[cbPhase%4];
+    if(p[0]==='x')$('cb').classList.add('blank');else{$('cb').classList.remove('blank');cbRender(p[0]==='A'?cbA:cbB);}
+    var sec=Math.floor((performance.now()-cbT0)/1000);$('cbInfo').textContent='Прошло '+sec+' с';
+    cbPhase++;cbLoop=setTimeout(cbTick,p[1]);
+  }
+  $('cbStart').addEventListener('click',function(){
+    cbA=[];for(var i=0;i<24;i++)cbA.push({s:rnd(shapes),c:rnd(pal)});
+    cbB=cbA.map(function(o){return {s:o.s,c:o.c};});
+    cbIdx=Math.floor(Math.random()*24);
+    var nc;do{nc=rnd(pal);}while(nc===cbA[cbIdx].c);cbB[cbIdx].c=nc;
+    $('cb').querySelectorAll('button').forEach(function(b){b.disabled=false;b.classList.remove('found');});
+    $('cbResult').classList.remove('show');this.disabled=true;$('cbGive').disabled=false;
+    cbT0=performance.now();cbPhase=0;cbTick();
+  });
+  $('cb').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||!cbLoop)return;
+    var i=+b.dataset.i;
+    if(i===cbIdx){
+      var t=((performance.now()-cbT0)/1000).toFixed(1);cbStop();b.classList.add('found');$('cbInfo').textContent='';
+      $('cbResult').innerHTML='Нашёл за <b>'+t+' с</b>! Без мигания ты бы увидел изменение мгновенно. Короткая «пустая» вспышка стирает след, и мозгу приходится проверять фигуры по одной. В жизни так мы не замечаем перемен, если отвлеклись или моргнули.';
+      $('cbResult').classList.add('show');
+    }else{$('cbInfo').textContent='Не эта, ищи дальше';}
+  });
+  $('cbGive').addEventListener('click',function(){
+    cbStop();$('cb').querySelectorAll('button')[cbIdx].classList.add('found');$('cbInfo').textContent='';
+    $('cbResult').innerHTML='Вот она, обведена зелёным: у неё менялся цвет. Не расстраивайся, это трудно почти для всех. Явление называется <b>слепота к изменениям</b>.';
+    $('cbResult').classList.add('show');
+  });
+
+  /* Струп */
+  var cols={red:['красный','#D9283A'],blue:['синий','#1C5FD6'],green:['зелёный','#1E8A3A'],yellow:['жёлтый','#E0A800']};
+  var keys=Object.keys(cols),sBtns=document.querySelectorAll('#sBtns button'),round,trial,target,t0,times,errors,N=8;
+  function setBtns(on){sBtns.forEach(function(b){b.disabled=!on;});}
+  function note(t){$('sWord').innerHTML='<span style="color:#6B7280;font-size:1.1rem;font-family:\'Golos Text\',sans-serif;font-weight:500">'+t+'</span>';}
+  function show(){
+    var ink=rnd(keys),word=ink;
+    if(round===1){do{word=rnd(keys);}while(word===ink);}
+    target=ink;
+    $('sWord').innerHTML='<span style="color:'+cols[ink][1]+'">'+cols[word][0].toUpperCase()+'</span>';
+    $('sInfo').textContent='Раунд '+(round+1)+' из 2, слово '+(trial+1)+' из '+N;
+    t0=performance.now();
+  }
+  $('sStart').addEventListener('click',function(){round=0;trial=0;times=[0,0];errors=[0,0];$('sResult').classList.remove('show');this.disabled=true;setBtns(true);show();});
+  sBtns.forEach(function(b){b.addEventListener('click',function(){
+    times[round]+=performance.now()-t0;if(b.dataset.c!==target)errors[round]++;trial++;
+    if(trial<N){show();return;}
+    if(round===0){round=1;trial=0;setBtns(false);note('Раунд 2: теперь слово и цвет не совпадают');setTimeout(function(){setBtns(true);show();},1800);return;}
+    setBtns(false);$('sStart').disabled=false;$('sStart').textContent='Ещё раз';$('sInfo').textContent='';note('Готово!');
+    var a=times[0]/N/1000,c=times[1]/N/1000,mx=Math.max(a,c);
+    $('sResult').innerHTML='<div>Совпадают: <b>'+a.toFixed(2)+' с</b> на слово, ошибок: '+errors[0]+'</div><div class="bar" style="width:'+(a/mx*100)+'%"></div>'
+      +'<div>Не совпадают: <b>'+c.toFixed(2)+' с</b> на слово, ошибок: '+errors[1]+'</div><div class="bar b2" style="width:'+(c/mx*100)+'%"></div>'
+      +(c>a?'Во втором раунде ты отвечал медленнее примерно на '+Math.round((c/a-1)*100)+'%. Мозг автоматически читает слово, и приходится тратить силы, чтобы его «заглушить».':'Ты не замедлился, это редкость! Обычно второй раунд труднее, потому что мозг автоматически читает слово.');
+    $('sResult').classList.add('show');
+  });});
+
+  /* Посчитай буквы */
+  var sentence='Около окна стояло большое кресло, в котором кот долго смотрел, как облака плывут по небу над городом.';
+  var realN=(sentence.match(/[оО]/g)||[]).length;
+  $('sent').textContent=sentence;
+  $('letCheck').addEventListener('click',function(){
+    var v=parseInt($('letN').value,10);
+    if(isNaN(v)){$('letResult').innerHTML='Впиши число в поле и нажми «Проверить».';$('letResult').classList.add('show');return;}
+    $('sent').innerHTML=sentence.replace(/([оО])/g,'<span class="hl">$1</span>');
+    $('letResult').innerHTML=(v===realN?'Точно! Букв «о» здесь <b>'+realN+'</b>. Ты очень внимателен.':'На самом деле букв «о» здесь <b>'+realN+'</b>, а ты насчитал '+v+'.')
+      +' Чаще всего пропускают букву в коротких словах вроде «кот», «по» и в безударных слогах: мозг читает слово целиком и не «видит» отдельные буквы.';
+    $('letResult').classList.add('show');
+  });
+
+  /* Найди ошибку */
+  $('dupBtn').addEventListener('click',function(){$('dupResult').classList.add('show');});
+})();
+</script>
+<script>
+(function(){
+  var CATS=[{"id": "vision", "title": "Зрение", "items": [["muller", "Подгони линию"], ["circles", "Круги Эббингауза"], ["cafe", "Кривые линии в кафе"], ["dots", "Призрачные точки"], ["afterimage", "Картинка, которой нет"]]}, {"id": "memory", "title": "Память", "items": [["witness", "Свидетель"], ["words", "Список слов"]]}, {"id": "mandela-effect", "title": "Эффект Манделы", "items": [["mandela-about", "Что это такое"], ["mandela", "Как было на самом деле?"], ["mandela-class", "Игра для всего класса"]]}, {"id": "attention", "title": "Внимание", "items": [["change", "Найди изменение"], ["stroop", "Тест Струпа"], ["letters", "Посчитай буквы"], ["scramble", "Прочитай быстро"], ["double", "Найди ошибку"]]}, {"id": "help", "title": "Как себе помочь", "items": [["habit", "Привычка из 4 шагов"], ["tips", "Что делать в разных ситуациях"], ["doctor", "Когда нужен врач"]]}],base='Mindtrick — поймай свой мозг на обмане';
+  var home=document.getElementById('home'),app=document.getElementById('app'),why=document.getElementById('whyView'),side=document.getElementById('side');
+  var arts=document.querySelectorAll('article[data-view]');
+  function sidebar(cat,cur){
+    var h='<a class="back" href="#">‹ На главную</a><h3>'+cat.title+'</h3><ul class="games">';
+    cat.items.forEach(function(it){h+='<li><a href="#'+it[0]+'"'+(it[0]===cur?' class="active" aria-current="page"':'')+'>'+it[1]+'</a></li>';});
+    side.innerHTML=h+'</ul>';
+  }
+  function route(){
+    var h=location.hash.replace('#','');
+    for(var i=0;i<CATS.length;i++){if(CATS[i].id===h){location.replace('#'+CATS[i].items[0][0]);return;}}
+    var art=null;arts.forEach(function(a){var on=a.getAttribute('data-view')===h;a.hidden=!on;if(on)art=a;});
+    home.hidden=true;app.hidden=true;why.hidden=true;
+    if(art){
+      var cat=CATS.filter(function(c){return c.id===art.getAttribute('data-cat');})[0];
+      sidebar(cat,h);app.hidden=false;document.title=art.getAttribute('data-title')+' · Mindtrick';
+    }else if(h==='why'){why.hidden=false;document.title='Почему мозг нас обманывает · Mindtrick';}
+    else{home.hidden=false;document.title=base;}
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
